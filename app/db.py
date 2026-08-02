@@ -1,14 +1,5 @@
-from flask import Flask, render_template
-from app.db import engine
-from app.models import metadata
+from sqlalchemy import create_engine
 
-app = Flask(__name__)
+DATABASE_URL = "postgresql://postgres:123456@localhost:5432/todo_db"
 
-metadata.create_all(engine)
-
-@app.route("/")
-def home():
-    return render_template("index.html")
-
-if __name__ == "__main__":
-    app.run(debug=True)
+engine = create_engine(DATABASE_URL, echo=True)
